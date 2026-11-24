@@ -29,7 +29,7 @@ in
     "amdgpu.dcdebugmask=0x450"
   ];
 
-  networking.hostName = "nixos"; # Define your hostname.
+  networking.hostName = "myskos"; # Define your hostname.
 
   networking.networkmanager.enable = true;
 
@@ -83,6 +83,7 @@ in
     };
   };
 
+  # Server
   services.tailscale.enable = true;
   networking.firewall.allowedUDPPorts = [ 41641 ];
 
@@ -148,11 +149,9 @@ in
     zsh-autosuggestions
 
   # niri
-    alacritty
     fuzzel
     xwayland-satellite
     papirus-icon-theme
-    bibata-cursors
     hyprlock
 
     kitty
@@ -165,7 +164,6 @@ in
     brightnessctl
     bluetui
     fastfetch
-
     unzip
 
     glide
@@ -186,8 +184,9 @@ in
 
   # editing
     gimp
+    blender
 
-  #music
+  # music
     nicotine-plus
     kew
     feishin
@@ -196,9 +195,6 @@ in
     texliveFull
 
   # school
-    kicad
-
-
   ];
 
   fonts.packages = with pkgs; [
