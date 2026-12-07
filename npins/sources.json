@@ -9,9 +9,9 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "d5725b07982374282336e29c9aa17157e477e5c8",
-      "url": "https://github.com/glide-browser/glide.nix/archive/d5725b07982374282336e29c9aa17157e477e5c8.tar.gz",
-      "hash": "sha256-e4MNi8eB64VPnCRAcDziSSFdyVOzpgi4vPa6Tbc8ii8="
+      "revision": "24fe24feae87136f4e9a973380c2381fffa6aafb",
+      "url": "https://github.com/glide-browser/glide.nix/archive/24fe24feae87136f4e9a973380c2381fffa6aafb.tar.gz",
+      "hash": "sha256-IedtM0u78+RTjhzfcSnYhs0TeweUi+w45+fyN3zloFA="
     },
     "hjem": {
       "type": "Git",
@@ -22,16 +22,16 @@
       },
       "branch": "main",
       "submodules": false,
-      "revision": "414dbed9d65167f7a062d6292fe24eaf3f359ac7",
-      "url": "https://github.com/feel-co/hjem/archive/414dbed9d65167f7a062d6292fe24eaf3f359ac7.tar.gz",
-      "hash": "sha256-m0Dmp18AtrsD+X4HXRQ/jfEU7jg89P+7kjUf+Raz0t0="
+      "revision": "ac916fbd74489f393eace13ad36e46c780cee273",
+      "url": "https://github.com/feel-co/hjem/archive/ac916fbd74489f393eace13ad36e46c780cee273.tar.gz",
+      "hash": "sha256-3baDGAqh9WHnXmWUvf/lAuwhY0+yIeNYvGhOcfUg7cw="
     },
     "nixpkgs": {
       "type": "Channel",
       "name": "nixos-unstable",
       "artifact": "nixexprs.tar.xz",
-      "url": "https://releases.nixos.org/nixos/unstable/nixos-26.11pre1125864.2786a2a72088/nixexprs.tar.xz",
-      "hash": "sha256-pAEASBc6wof0S58XcSEdZoQ2iFQDkCnZwH+wFLrkd1Q="
+      "url": "https://releases.nixos.org/nixos/unstable/nixos-27.05pre1133805.c555305170f8/nixexprs.tar.xz",
+      "hash": "sha256-F5k2iGWFHyuGmoT591I+1h26ZbdInh3jETd62cCn8W4="
     }
   },
   "version": 8

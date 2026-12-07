@@ -125,6 +125,15 @@ in
   programs.firefox.enable = true;
   programs.steam.enable = true;
 
+  xdg.mime.enable = true;
+  xdg.mime.defaultApplications = {
+    "text/html" = "org.qutebrowser.qutebrowser.desktop";
+    "x-scheme-handler/http" = "org.qutebrowser.qutebrowser.desktop";
+    "x-scheme-handler/https" = "org.qutebrowser.qutebrowser.desktop";
+    "x-scheme-handler/about" = "org.qutebrowser.qutebrowser.desktop";
+    "x-scheme-handler/unknown" = "org.qutebrowser.qutebrowser.desktop";
+  };
+
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
@@ -167,10 +176,12 @@ in
     unzip
 
     glide
+    qutebrowser
+    freetube
 
 	# social
-    discord
     vesktop
+    legcord
 
 	# notes
     obsidian
