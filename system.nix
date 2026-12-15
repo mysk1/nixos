@@ -2,9 +2,16 @@
 let
   # npins stuff
   sources = import ./npins;
+
+  mkHost = {name, nixpkgs}:
+    import "${sources.nixpkgs}/nixos" {
+      configuration = {
+        imports = [ ./hosts/${name}/configuration.nix ];
+        nix.nixPath = [ "nixpkgs=${nixpkgs}" ];
+      };
+    };
 in
-import "${sources.nixpkgs}/nixos" {
-  # literally just point to your nixos config (unchanged)
-  configuration = ./nixos/configuration.nix;
-  specialArgs = {inherit sources;};
+{
+  swallowtail = mkHost { name = "swallowtail"; nixpkgs = sources.nixpkgs; };
+  metalmark   = mkHost { name = "metalmark"; nixpkgs = sources.nixpkgs-stable; };
 }

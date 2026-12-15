@@ -3,14 +3,9 @@
   config, pkgs, sources, ...
 }:
 let
+  sources = import ../../npins;
   glide-bin-unwrapped = pkgs.callPackage "${sources.glide}/package.nix" {};
   glide = pkgs.wrapFirefox glide-bin-unwrapped {};
-
-  unstable = import (builtins.fetchTarball {
-    url = "https://github.com/NixOS/nixpkgs/archive/nixos-26.05.tar.gz";
-    sha256 = "0x126xqaw6vqz27sp0w1vl58a90whrs9y7nsa1hkvr150y8j2m0w";
-  }) { system = "x86_64-linux"; };
-
   hjem = import sources.hjem { };
 in
   {
@@ -29,7 +24,7 @@ in
     "amdgpu.dcdebugmask=0x450"
   ];
 
-  networking.hostName = "myskos"; # Define your hostname.
+  networking.hostName = "swallowtail";
 
   networking.networkmanager.enable = true;
 
@@ -86,6 +81,13 @@ in
   # Server
   services.tailscale.enable = true;
   networking.firewall.allowedUDPPorts = [ 41641 ];
+  services.syncthing = {
+    enable = true;
+    user = "mysko";
+    group = "users";
+    dataDir = "/home/mysko";
+    configDir = "/home/mysko/.config/syncthing";
+  };
 
   services.xserver.xkb = {
     layout = "us";
@@ -139,16 +141,16 @@ in
 
   programs.gamemode.enable = true;
 
-  # $ nix search wget
   environment.systemPackages = with pkgs; [
     vim
     git
     npins
 
-	# editor
+    # editor
     neovim
     vscode
     emacs-pgtk
+    hugo
 
     direnv
     nix-direnv
@@ -157,7 +159,7 @@ in
     coreutils
     zsh-autosuggestions
 
-  # niri
+    # niri
     fuzzel
     xwayland-satellite
     papirus-icon-theme
@@ -177,41 +179,45 @@ in
 
     glide
     qutebrowser
+    rbw
     freetube
 
-	# social
+    # social
     vesktop
     legcord
 
-	# notes
+    # notes
     obsidian
     libreoffice
 
-	# gaming
+    # gaming
     prismlauncher
 
-  # gamedev
+    # gamedev
     godot
 
-  # editing
+    # editing
     gimp
+    aseprite
     blender
 
-  # music
+    # music
     nicotine-plus
     kew
     feishin
 
-	# etc
+    # etc
     texliveFull
 
-  # school
+    # school
   ];
 
   fonts.packages = with pkgs; [
      nerd-fonts.fira-code
+     nerd-fonts.droid-sans-mono
      nerd-fonts.symbols-only
      nerd-fonts.space-mono
+     noto-fonts-color-emoji
      font-awesome
      julia-mono
 ];
