@@ -7,7 +7,7 @@
    environmentFile = "/var/lib/secrets/caddy.env";
    package = pkgs.caddy.withPlugins {
      plugins = [ "github.com/mholt/caddy-webdav@v0.0.0-20260127042217-fa2f366b0d75" ];
-     hash = "sha256-L/4Bw0p2eJtTXIxsgXU0CRGz0wkZ59yBmEhqmhSETp8=";
+     hash = "sha256-NEGK9v4p7um5UWZLQ9ckz3UdRaIFrc1tqMkBKdm+sbo=";
    };
    globalConfig = ''
      order webdav before file_server

@@ -4,7 +4,7 @@ let
   sources = import ./npins;
 
   mkHost = {name, nixpkgs}:
-    import "${sources.nixpkgs}/nixos" {
+    import "${nixpkgs}/nixos" {
       configuration = {
         imports = [ ./hosts/${name}/configuration.nix ];
         nix.nixPath = [ "nixpkgs=${nixpkgs}" ];
