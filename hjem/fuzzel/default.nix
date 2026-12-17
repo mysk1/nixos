@@ -11,6 +11,7 @@
       files.".config/fuzzel/fuzzel.ini" = {
         generator = lib.generators.toINI {};
 
+        value = {
         main = {
           dpi-aware=false;
           icon-theme="Papirus-Dark";
@@ -35,7 +36,8 @@
           radius=1;
           width=1;
         };
-        value.dmenu.exit-immediately-if-empty=true;
+          dmenu.exit-immediately-if-empty=true;
+        };
       };
     };
   };

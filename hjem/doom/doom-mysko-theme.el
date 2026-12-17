@@ -5,16 +5,12 @@
 ;; Maintainer: mysko
 ;; Source: N/A
 ;;
-;;; Commentary:
-;;
-;;
+;;; Commentary: Meowmoew meow
 ;;
 ;;; Code:
 
 (require 'doom-themes)
 
-
-;;
 ;;; Variables
 
 (defgroup doom-one-theme nil
@@ -42,8 +38,6 @@ Can be an integer to determine the exact padding."
   :group 'doom-one-theme
   :type '(choice integer boolean))
 
-
-;;
 ;;; Theme definition
 
 (def-doom-theme doom-mysko
@@ -60,9 +54,7 @@ Can be an integer to determine the exact padding."
    (bg-alt     '("#13151d" "black"       "black"        ))
    (fg-alt     '("#a9b5c9" "#2d2d2d"     "white"        ))
 
-   ;; These should represent a spectrum from bg to fg, where base0 is a starker
-   ;; bg and base8 is a starker fg. For example, if bg is light grey and fg is
-   ;; dark grey, base0 should be white and base8 should be black.
+   ;; base0 should be white and base8 should be black
    (base0      '("#232c4c" "black"       "black"        ))
    (base1      '("#232c4c" "#242d44"     "brightblack"  ))
    (base2      '("#232c4c" "#2f3a58"     "brightblack"  ))
@@ -86,9 +78,6 @@ Can be an integer to determine the exact padding."
    (cyan       '("#46D9FF" "#46D9FF" "brightcyan"   ))
    (dark-cyan  '("#5699AF" "#5699AF" "cyan"         ))
 
-   ;; These are the "universal syntax classes" that doom-themes establishes.
-   ;; These *must* be included in every doom themes, or your theme will throw an
-   ;; error, as they are used in the base theme defined in doom-themes-base.
    (highlight      blue)
    (vertical-bar   (doom-darken base1 0.1))
    (selection      violet)
@@ -112,8 +101,7 @@ Can be an integer to determine the exact padding."
    (vc-added       green)
    (vc-deleted     red)
 
-   ;; These are extra color variables used only in this theme; i.e. they aren't
-   ;; mandatory for derived themes.
+   ;; extra
    (modeline-fg              fg)
    (modeline-fg-alt          base5)
    (modeline-bg              (if doom-one-brighter-modeline
@@ -128,7 +116,6 @@ Can be an integer to determine the exact padding."
    (-modeline-pad
     (when doom-one-padded-modeline
       (if (integerp doom-one-padded-modeline) doom-one-padded-modeline 4))))
-
 
   ;;;; Base theme face overrides
   (((line-number &override) :foreground base4)
@@ -147,11 +134,13 @@ Can be an integer to determine the exact padding."
    (css-proprietary-property :foreground orange)
    (css-property             :foreground green)
    (css-selector             :foreground blue)
+
    ;;;; doom-modeline
    (doom-modeline-bar :background (if doom-one-brighter-modeline modeline-bg highlight))
    (doom-modeline-buffer-file :inherit 'mode-line-buffer-id :weight 'bold)
    (doom-modeline-buffer-path :inherit 'mode-line-emphasis :weight 'bold)
    (doom-modeline-buffer-project-root :foreground green :weight 'bold)
+
    ;;;; elscreen
    (elscreen-tab-other-screen-face :background "#353a42" :foreground "#1e2022")
    ;;;; ivy
@@ -175,7 +164,6 @@ Can be an integer to determine the exact padding."
     :background modeline-bg-inactive-alt
     :box (if -modeline-pad `(:line-width ,-modeline-pad :color ,modeline-bg-inactive-alt))))
 
-  ;;;; Base theme variable overrides-
   ())
 
 ;;; doom-mysko-theme.el ends here
