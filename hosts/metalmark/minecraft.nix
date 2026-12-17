@@ -2,8 +2,8 @@
 
 let
   fabricLauncher = pkgs.fetchurl {
-    url = "https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.20.1/1.1.2";
-    hash = pkgs.lib.fakeHash;
+    url = "https://meta.fabricmc.net/v2/versions/loader/1.21.1/0.20.1/1.1.2/server/jar";
+    hash = "sha256-djjcae8s7LJ9HP8aGwpuLDztfs4AANWEA5o/ThOGEjw=";
   };
   in
 {
@@ -11,7 +11,11 @@ let
     enable = true;
     eula = true;
     declarative = true;
-    jvm0pts = "-Xms2G -Xmx4G";
+    jvmOpts = lib.concatStringsSep " " [
+  "-Xms10G" "-Xmx10G"
+  "-XX:+UseZGC" "-XX:+ZGenerational"
+  "-XX:+AlwaysPreTouch"
+];
 
     package = pkgs.writeShellScriptBin "minecraft-server" ''
       exec ${pkgs.jdk21_headless}/bin/java "$@" -jar ${fabricLauncher} nogui
