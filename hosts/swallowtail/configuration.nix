@@ -14,6 +14,7 @@ in
     [
       ./hardware-configuration.nix
       hjem.nixosModules.default
+      ./hjem.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
@@ -115,11 +116,6 @@ in
     extraGroups = [ "networkmanager" "wheel" ];
     packages = with pkgs; [
     ];
-  };
-
-  hjem.users.mysko = {
-    enable = true;
-    directory = "/home/mysko";
   };
 
   users.users.mysko.shell = pkgs.fish;
