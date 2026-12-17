@@ -9,6 +9,7 @@
       ./caddy.nix
       ./vaultwarden.nix
       ./org.nix
+      ./minecraft.nix
     ];
 
   hardware.graphics.enable = true;
