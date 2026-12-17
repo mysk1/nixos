@@ -10,5 +10,6 @@
 
   hjemSettings = {
     doom.enable = true;
+    fuzzel.enable = true;
   };
 }

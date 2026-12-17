@@ -1,5 +1,8 @@
 { config, lib, pkgs, ... }:
 
 {
-  imports = [./doom];
+  imports = [
+    ./doom
+    ./fuzzel
+  ];
 }

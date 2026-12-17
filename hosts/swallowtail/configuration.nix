@@ -145,15 +145,12 @@ in
     # editor
     neovim
     vscode
-    emacs-pgtk
-    hugo
 
     direnv
     nix-direnv
 
     ripgrep
     coreutils
-    zsh-autosuggestions
 
     # niri
     fuzzel
@@ -201,11 +198,6 @@ in
     nicotine-plus
     kew
     feishin
-
-    # etc
-    texliveFull
-
-    # school
   ];
 
   fonts.packages = with pkgs; [
