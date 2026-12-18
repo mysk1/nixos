@@ -15,15 +15,13 @@ in
       ./hardware-configuration.nix
       hjem.nixosModules.default
       ./hjem.nix
+      ./niri.nix
+      ../../common/default.nix
     ];
 
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.kernelPackages = pkgs.linuxPackages_latest;
-
-  boot.kernelParams = [
-    "amdgpu.dcdebugmask=0x450"
-  ];
 
   networking.hostName = "swallowtail";
 
@@ -43,42 +41,14 @@ in
     };
   };
 
+  nix.settings.experimental-features = ["nix-command"];
+
   time.timeZone = "America/New_York";
-
   i18n.defaultLocale = "en_US.UTF-8";
-
-  i18n.extraLocaleSettings = {
-    LC_ADDRESS = "en_US.UTF-8";
-    LC_IDENTIFICATION = "en_US.UTF-8";
-    LC_MEASUREMENT = "en_US.UTF-8";
-    LC_MONETARY = "en_US.UTF-8";
-    LC_NAME = "en_US.UTF-8";
-    LC_NUMERIC = "en_US.UTF-8";
-    LC_PAPER = "en_US.UTF-8";
-    LC_TELEPHONE = "en_US.UTF-8";
-    LC_TIME = "en_US.UTF-8";
-  };
 
   # Flatpak
   services.flatpak.enable = true;
   
-  # Niri
-  programs.niri.enable = true;
-  programs.dux-shell.enable = true;
-
-  programs.fish.enable = true;
-  services.upower.enable = true;
-
-  services.greetd = {
-    enable = true;
-    settings = {
-      default_session = {
-        command = "${pkgs.tuigreet}/bin/tuigreet --time --cmd ${config.programs.niri.package}/bin/niri-session";
-        user = "greeter";
-      };
-    };
-  };
-
   # Server
   services.tailscale.enable = true;
   networking.firewall.allowedUDPPorts = [ 41641 ];
@@ -95,8 +65,6 @@ in
     variant = "";
   };
 
-  services.printing.enable = true;
-
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -110,6 +78,14 @@ in
     jackd.enable = true;
   };
 
+  programs.nh = {
+    enable=true;
+    clean={
+      enable=true;
+      extraArgs="--keep-since 7d --keep 5";
+    };
+  };
+
   users.users."mysko" = {
     isNormalUser = true;
     description = "mysko";
@@ -120,7 +96,6 @@ in
 
   users.users.mysko.shell = pkgs.fish;
 
-  programs.firefox.enable = true;
   programs.steam.enable = true;
 
   xdg.mime.enable = true;
@@ -138,48 +113,16 @@ in
   programs.gamemode.enable = true;
 
   environment.systemPackages = with pkgs; [
-    vim
-    git
-    npins
-
-    # editor
-    neovim
-    vscode
-
     direnv
     nix-direnv
+    rbw
 
-    ripgrep
-    coreutils
-
-    # niri
-    fuzzel
-    xwayland-satellite
-    papirus-icon-theme
-    hyprlock
-
-    kitty
-    yazi
-    sshfs
-    cheese
-    nwg-look
-    pavucontrol
-    wl-clipboard
-    brightnessctl
-    bluetui
-    fastfetch
-    unzip
-
+    #applications
+    vscode
     glide
     qutebrowser
-    rbw
     freetube
-
-    # social
     vesktop
-    legcord
-
-    # notes
     obsidian
     libreoffice
 
@@ -188,13 +131,11 @@ in
 
     # gamedev
     godot
-
-    # editing
     gimp
     aseprite
     blender
 
-    # music
+    #music
     nicotine-plus
     kew
     feishin

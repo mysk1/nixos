@@ -19,16 +19,7 @@
 
   networking.hostName = "metalmark";
 
-  # Enable networking
   networking.networkmanager.enable = true;
-
-  time.timeZone = "America/New_York";
-  i18n.defaultLocale = "en_US.UTF-8";
-
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
 
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
@@ -55,11 +46,6 @@
   powerManagement.powertop.enable = true;
 
   environment.systemPackages = [
-   pkgs.vim
-   pkgs.neovim
-   pkgs.npins
-   pkgs.yazi
-   pkgs.git
    pkgs.starship
    pkgs.llama-cpp-vulkan
   ];

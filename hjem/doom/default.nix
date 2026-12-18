@@ -8,6 +8,8 @@
       packages = [
         pkgs.emacs-pgtk
         pkgs.texliveFull
+        pkgs.ripgrep
+        pkgs.coreutils
       ];
       files = {
       ".config/doom/init.el".source = toString ./init.el;

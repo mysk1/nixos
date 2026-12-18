@@ -11,5 +11,6 @@
   hjemSettings = {
     doom.enable = true;
     fuzzel.enable = true;
+    niri.enable = true;
   };
 }

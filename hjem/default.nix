@@ -4,5 +4,6 @@
   imports = [
     ./doom
     ./fuzzel
+    ./niri
   ];
 }
