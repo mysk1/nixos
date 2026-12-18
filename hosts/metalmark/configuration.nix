@@ -10,6 +10,7 @@
       ./vaultwarden.nix
       ./org.nix
       ./minecraft.nix
+      ../../common/default.nix
     ];
 
   hardware.graphics.enable = true;
