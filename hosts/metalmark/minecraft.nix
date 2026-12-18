@@ -22,7 +22,7 @@ let
     '';
 
      serverProperties = {
-       motd = "my fabric server!";
+       motd = "meow!\nmysko's server";
        max-players=10;
      };
   };
