@@ -5,6 +5,7 @@
   services.caddy = {
    enable = true;
    environmentFile = "/var/lib/secrets/caddy.env";
+   dataDir = "/var/lib/caddy";
    package = pkgs.caddy.withPlugins {
      plugins = [ "github.com/mholt/caddy-webdav@v0.0.0-20260127042217-fa2f366b0d75" ];
      hash = "sha256-NEGK9v4p7um5UWZLQ9ckz3UdRaIFrc1tqMkBKdm+sbo=";
@@ -39,4 +40,8 @@
      '';
    };
  };
+
+ security.pki.certificateFiles = [
+   ../../common/root.crt
+ ];
 }
