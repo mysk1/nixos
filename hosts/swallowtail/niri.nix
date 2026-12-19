@@ -21,19 +21,19 @@
     pkgs.fuzzel
     pkgs.xwayland-satellite #so x11 apps can run normal
     pkgs.papirus-icon-theme
+
     pkgs.hyprlock
-    pkgs.
     pkgs.kitty
     pkgs.yazi
     pkgs.sshfs
     pkgs.cheese
     pkgs.nwg-look
-    pkgs.
+
     pkgs.pavucontrol
     pkgs.wl-clipboard
     pkgs.brightnessctl
     pkgs.bluetui
-    pkgs.
+
     pkgs.fastfetch
   ];
 }

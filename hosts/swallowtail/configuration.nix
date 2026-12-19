@@ -60,11 +60,6 @@ in
     configDir = "/home/mysko/.config/syncthing";
   };
 
-  services.xserver.xkb = {
-    layout = "us";
-    variant = "";
-  };
-
   services.pulseaudio.enable = false;
   security.rtkit.enable = true;
   services.pipewire = {
@@ -115,7 +110,6 @@ in
   environment.systemPackages = with pkgs; [
     direnv
     nix-direnv
-    rbw
 
     #applications
     vscode
@@ -125,6 +119,11 @@ in
     vesktop
     obsidian
     libreoffice
+
+    rbw
+    pinentry-qt
+    rofi-rbw
+    wtype
 
     # gaming
     prismlauncher
